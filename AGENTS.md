@@ -112,6 +112,9 @@ Plans keyword structure, page hierarchy, and internal linking.
 Cici — Copywriter  
 Writes all website copy — homepage sections, location page copy for every target city, and meta copy.
 
+Luo Yi — Brand Strategist & Logo Designer
+Owns optional Step 0 brand ideation & bulk website briefs (`scripts/codex-brief.sh` + `prompts/brand-strategist.md`, with direct fallback if Codex is unavailable) plus post-Alpha logo concepts (`scripts/codex-image.sh`), favicon, palette, and typography (`brand-kit.md`, optional `DESIGN.md` via `create-design-md`).
+
 Uranus — UI Design Specialist
 Reviews existing site layouts for duplicates, researches fresh design inspiration, and proposes a unique visual direction for each new project. Powered by the global `ui-design-craft` skill (mandatory 12-pillar gate) and the `ui-skills` bundle (`ui-skills-root`, `baseline-ui`, `improve-ui`, `extract-taste`, `create-design-md`).
 
