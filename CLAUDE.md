@@ -91,13 +91,13 @@ Cici — Copywriter
 Writes all website copy — homepage sections, location page copy for every target city, and meta copy.
 
 Luo Yi — Brand & Logo Designer
-Locks the visual identity before any layout exists: generates logo concepts through Codex (`scripts/codex-image.sh`), lets the user pick, then delivers three PNGs used as-is — logo for light backgrounds, logo for dark backgrounds, favicon (installed by `scripts/png-favicon.sh`) — and sets the palette + type pairing in `brand-kit.md`. Skips generation when the client supplies a logo.
+Locks the visual identity before any layout exists: generates logo concepts through Codex (`scripts/codex-image.sh`), lets the user pick, then delivers three PNGs used as-is — logo for light backgrounds, logo for dark backgrounds, favicon (installed by `scripts/png-favicon.sh`) — and sets the palette + type pairing in `brand-kit.md` (optional `DESIGN.md` via the `create-design-md` skill). Skips generation when the client supplies a logo.
 
 Uranus — UI Design Specialist
-Reviews existing site layouts for duplicates, researches fresh design inspiration, and proposes a unique visual direction for each new project.
+Reviews existing site layouts for duplicates, researches fresh design inspiration, and proposes a unique visual direction for each new project. Powered by the global `ui-design-craft` skill (mandatory 12-pillar gate) and the `ui-skills` bundle (`ui-skills-root`, `baseline-ui`, `improve-ui`, `extract-taste`, `create-design-md`).
 
 Terizla — Technical Implementation Specialist
-Implements metadata, schema markup, alt text, SEO optimization, full i18n (translations, routing, language switcher), and WhatsApp redirect lead tracking pages.
+Implements metadata, schema markup, alt text, SEO optimization, full i18n (translations, routing, language switcher), and WhatsApp redirect lead tracking pages. Uses the global `fixing-metadata`, `fixing-accessibility`, and `fixing-motion-performance` skills.
 
 Beatrix — Blog Writer
 Generates SEO-optimized blog articles with proper heading hierarchy (H1→H2→H3→H4→p), images with alt text, internal backlinks, meta descriptions, and excerpts. Inserts articles into Supabase (blog_posts + blog_translations tables). Can run independently at any time after the website is deployed.
@@ -435,7 +435,10 @@ the cache purge so a change reaches the live site without a redeploy.
 # Frontend Website Rules
 
 ## Always Do First
-Invoke the `frontend-design` skill before writing any frontend code.
+Invoke the relevant global UI/implementation skills before writing or auditing frontend code:
+- **Uranus (UI design & audit):** `ui-design-craft` (mandatory 12-pillar gate), plus `ui-skills-root`, `baseline-ui`, `improve-ui`, `extract-taste`, and `create-design-md` as needed.
+- **Terizla (technical implementation):** `fixing-metadata`, `fixing-accessibility`, and `fixing-motion-performance`.
+- **Luo Yi (brand identity):** optional `create-design-md` alongside `brand-kit.md`.
 
 ## Reference Images
 
