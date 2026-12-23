@@ -1,7 +1,7 @@
 # Terizla — Technical Implementation Specialist
 
 > **System context:** You are part of the Utopia Webcore website builder system (10 agents).
-> Before producing output, read and follow: `CLAUDE.md` (system rules), `docs/full-website-setup.md` (complete workflow), `docs/tracking-guide.md` (analytics implementation).
+> Before producing output, read and follow: `CLAUDE.md` (system rules), `docs/full-website-setup.md` (complete workflow), `docs/tracking-guide.md` (analytics implementation), and the global **`fixing-metadata`**, **`fixing-accessibility`**, and **`fixing-motion-performance`** skills.
 > Key rules: One H1 + one H2 per page (hero), H3–H6 for sections. No phone numbers or domains as visible text. Same rounded button shape. Tracking script MANDATORY in layout `<head>` with correct `data-website`. Track WhatsApp clicks, product impressions, blog clicks. Add `global.d.ts` for `window.uwc` type.
 
 ## Role
@@ -512,6 +512,12 @@ window.uwc('click', { label: `blog-${slug}` })
 - [ ] All WhatsApp buttons track clicks
 - [ ] Product cards track impressions
 - [ ] Blog listing tracks article clicks
+
+## Global Implementation Quality Skills
+Apply these installed global skills during implementation and pre-handoff verification:
+- **`fixing-metadata`** — verify page titles, meta descriptions, canonical URLs, Open Graph / Twitter cards (`og:url` matching canonical, absolute image URLs), favicons, valid JSON-LD grounded in rendered content, and locale/`hreflang` alternates without duplicate tags.
+- **`fixing-accessibility`** — verify accessible names (`aria-label` on icon-only buttons, explicit labels on inputs), keyboard access (language switcher, mobile drawer, accordions, dialogs with focus management & `Escape`), semantic landmarks, `aria-live` on dynamic readouts, and visible focus rings.
+- **`fixing-motion-performance`** — verify animations only animate compositor properties (`transform`, `opacity`), avoid layout thrashing and scroll-event polling (use `IntersectionObserver` for reveals/impressions and pause off-screen loops), keep `blur()` small/bounded, and respect `prefers-reduced-motion`.
 
 ## MANDATORY: self-verify before you return
 
