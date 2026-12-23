@@ -7,6 +7,8 @@ Use this prompt as your starting point when spinning up a new SEO website projec
 
 ## Step 0 — Gather inputs
 
+**Need brand ideas / bulk briefs first?** If the user has not decided on a brand name and brief yet — or wants multiple distinct brands for the same niche — run **Luo Yi (Phase 0)** first using `scripts/codex-brief.sh` + `prompts/brand-strategist.md` (with direct fallback if Codex is unavailable). Once the user picks/confirms a brief, fill in the checklist below from it.
+
 Before spawning any agents, collect the following from the user:
 
 ```

@@ -90,8 +90,8 @@ Plans keyword structure, page hierarchy, and internal linking.
 Cici — Copywriter  
 Writes all website copy — homepage sections, location page copy for every target city, and meta copy.
 
-Luo Yi — Brand & Logo Designer
-Locks the visual identity before any layout exists: generates logo concepts through Codex (`scripts/codex-image.sh`), lets the user pick, then delivers three PNGs used as-is — logo for light backgrounds, logo for dark backgrounds, favicon (installed by `scripts/png-favicon.sh`) — and sets the palette + type pairing in `brand-kit.md` (optional `DESIGN.md` via the `create-design-md` skill). Skips generation when the client supplies a logo.
+Luo Yi — Brand Strategist & Logo Designer
+Owns both brand ideation and visual identity. In optional **Step 0 (Brand Ideation & Brief)** — when no brand name/brief exists yet or when generating a multi-brand niche batch — she generates distinct, anti-clone brand concepts and website briefs via Codex (`scripts/codex-brief.sh`, driven by `prompts/brand-strategist.md`, with direct fallback if Codex is unavailable). After Alpha, she locks the visual identity before any layout exists: generates logo concepts through Codex (`scripts/codex-image.sh`), lets the user pick, then delivers three PNGs used as-is — logo for light backgrounds, logo for dark backgrounds, favicon (installed by `scripts/png-favicon.sh`) — and sets the palette + type pairing in `brand-kit.md` (optional `DESIGN.md` via the `create-design-md` skill). Skips logo generation when the client supplies a logo.
 
 Uranus — UI Design Specialist
 Reviews existing site layouts for duplicates, researches fresh design inspiration, and proposes a unique visual direction for each new project. Powered by the global `ui-design-craft` skill (mandatory 12-pillar gate) and the `ui-skills` bundle (`ui-skills-root`, `baseline-ui`, `improve-ui`, `extract-taste`, `create-design-md`).
@@ -128,6 +128,7 @@ When the user asks to fix an existing site, first decide whether **we built it**
 
 ## Execution order
 
+0. *(Optional, when brand name/brief is not ready or generating a niche batch)* Luo Yi (Phase 0) — generate distinct brand concept(s) & website brief(s) via `scripts/codex-brief.sh` (`prompts/brand-strategist.md`, direct fallback if Codex unavailable) → user confirms brand(s)
 1. Alpha — design system architecture (confirms languages with user)
 2. Diggie + Sora + Luo Yi — run in parallel (all need Alpha's output)
    Luo Yi — logo concepts via Codex → **user picks a logo (visual gate, blocking)** → `brand-kit.md`

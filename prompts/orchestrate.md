@@ -22,6 +22,9 @@ Run agents in this sequence. Some can run in parallel (marked ∥).
 
 ```
 Step 0:   Gather inputs (company, product, domain, languages, phone, leads mode)
+          ↳ Optional: if brand name/brief is not ready (or generating a multi-brand niche batch),
+            run Luo Yi (Phase 0) via `scripts/codex-brief.sh` + `prompts/brand-strategist.md`
+            (fallback: Luo Yi runs the prompt directly) → user confirms brand brief(s)
 Step 1:   Create project folder
 
 Step 2:   Alpha   — System architecture (confirms languages with user)
@@ -68,7 +71,8 @@ Both GATE 1 and GATE 2 must pass before Dyrroth deploys.
 | Alpha   | 2 | Company, product name/slug, domain, target country, locations list, languages, special requirements |
 | Diggie | 3 | Alpha's architecture doc, locations list |
 | Sora    | 3 | Alpha's architecture doc, product name, locations list, languages |
-| Luo Yi   | 3 | Brand name, product name/slug, domain, product category + target audience, brand tone, client brand assets (logo/colours/fonts) if any, the brief's logo wishes verbatim (colours, motif, reference logos — inspiration for her, never a reason to skip her), list of existing fleet sites |
+| Luo Yi (Phase 0) | 0 | *(Optional — when brand/brief is missing or bulk batch)* Business niche, target location, number of brands, product/service structure, reference website (optional), existing fleet names/palettes to avoid cloning, explicit format requests (slug/repo/CSV). Runs `scripts/codex-brief.sh` (`prompts/brand-strategist.md`) with direct fallback |
+| Luo Yi (Phase 1) | 3 | Brand name, product name/slug, domain, product category + target audience, brand tone, client brand assets (logo/colours/fonts) if any, the brief's logo wishes verbatim (colours, motif, reference logos — inspiration for her, never a reason to skip her), list of existing fleet sites |
 | Cici    | 4 | Alpha's doc, Sora's SEO plan, product description, brand tone, full locations list, supported locales |
 | Uranus  | 5 | Alpha's doc, Cici's homepage copy, Luo Yi's `brand-kit.md`, brand assets, existing site screenshots, product type, target audience, reference images (if any) |
 | Terizla   | 5 | Alpha's doc, Sora's plan, Cici's homepage copy, Cici's location copy, confirmed languages, domain, existing codebase state |
