@@ -255,6 +255,10 @@ These rules apply to EVERY website. No exceptions.
 - All remaining section titles use H3–H6
 - Lint every page before marking design complete: H1 count must equal 1, H2 count must equal 1
 
+## Eyebrows — No Line/Dash Icons
+- **NEVER use a line or dash as an eyebrow's icon** (no horizontal rule, `—`, `-`, or CSS `::before` bar/line beside eyebrow text).
+- Keep eyebrows as clean text, a crisp small SVG icon, or a clean tinted tag/badge instead.
+
 ## Default Layout Template — `water-tank-malaysia`
 
 **`projects/water-tank-malaysia` is the canonical *layout* reference for every new site — not a visual template.** Its structure and behaviour are copied; its look is not. A new site that reads as a recolour of water-tank is not finished.
