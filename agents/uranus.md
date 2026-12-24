@@ -129,6 +129,7 @@ After proposing the design, verify against:
 - [ ] **All buttons use the same rounded shape** — only color varies
 - [ ] **No phone numbers or domain names** displayed as visible text anywhere on the site
 - [ ] **Heading hierarchy** — one H1 (main title in hero), one H2 (subtitle in hero), then H3–H6 for section headings. Never multiple H1s or H2s.
+- [ ] **No line/dash eyebrow icons** — never use a horizontal line, dash (`—`, `-`), or CSS `::before` bar/line as an eyebrow icon; use plain text, a crisp small SVG icon, or a clean tag/badge instead.
 - [ ] **All images verified** — re-check every image to confirm it is the correct image for its context (product, location, service). No mismatched or placeholder images left behind.
 - [ ] Accessibility: sufficient color contrast, readable font sizes
 

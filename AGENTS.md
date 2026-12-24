@@ -284,6 +284,7 @@ These rules apply to EVERY website. No exceptions.
 ## Section Tagging (eyebrow above every heading) — MANDATORY
 - **Every section heading (H3–H6) must have at least one tag/eyebrow line directly above it.** No bare headings on any section.
 - The eyebrow is a short, ALL-CAPS mono label (e.g. `UNIT CATALOGUE`, `PROCESS`, `SAFETY BRIEF`, `CUSTOMER VOICE`, `LIVE NOW`, `LOCK IN TODAY`) that orients the reader before they read the heading.
+- **NEVER use a line or dash as an eyebrow icon** (no horizontal rule, `—`, `-`, or `::before` bar/line beside the eyebrow text). Use plain text, a crisp small SVG icon, or a clean tinted badge/tag instead.
 - Applies to homepage, location pages, blog listing, blog post pages — everywhere a section appears.
 - Use a consistent component / class (`.eyebrow` or `.section-head .eyebrow`) so the spacing and typography match site-wide.
 - For sections on dark or image backgrounds, apply a light variant (`.eyebrow-light`) but keep the yellow pill so the eyebrow remains the brand signal.
