@@ -94,10 +94,10 @@ Luo Yi — Brand Strategist & Logo Designer
 Owns both brand ideation and visual identity. In optional **Step 0 (Brand Ideation & Brief)** — when no brand name/brief exists yet or when generating a multi-brand niche batch — she generates distinct, anti-clone brand concepts and website briefs via Codex (`scripts/codex-brief.sh`, driven by `prompts/brand-strategist.md`, with direct fallback if Codex is unavailable). After Alpha, she locks the visual identity before any layout exists: generates logo concepts through Codex (`scripts/codex-image.sh`), lets the user pick, then delivers three PNGs used as-is — logo for light backgrounds, logo for dark backgrounds, favicon (installed by `scripts/png-favicon.sh`) — and sets the palette + type pairing in `brand-kit.md` (optional `DESIGN.md` via the `create-design-md` skill). Skips logo generation when the client supplies a logo.
 
 Uranus — UI Design Specialist
-Reviews existing site layouts for duplicates, researches fresh design inspiration, and proposes a unique visual direction for each new project. Powered by the global `ui-design-craft` skill (mandatory 12-pillar gate) and the `ui-skills` bundle (`ui-skills-root`, `baseline-ui`, `improve-ui`, `extract-taste`, `create-design-md`).
+Reviews existing site layouts for duplicates, researches fresh design inspiration, and proposes a unique visual direction for each new project. Powered by `docs/webby-taste-v4.md` (`.claude/skills/webby-taste/SKILL.md` — Webby-taste v4.2 unslop & craft standard), the global `ui-design-craft` skill (mandatory 12-pillar gate), and the `ui-skills` bundle (`ui-skills-root`, `baseline-ui`, `improve-ui`, `extract-taste`, `create-design-md`).
 
 Terizla — Technical Implementation Specialist
-Implements metadata, schema markup, alt text, SEO optimization, full i18n (translations, routing, language switcher), and WhatsApp redirect lead tracking pages. Uses the global `fixing-metadata`, `fixing-accessibility`, and `fixing-motion-performance` skills.
+Implements metadata, schema markup, alt text, SEO optimization, full i18n (translations, routing, language switcher), and WhatsApp redirect lead tracking pages. Uses `docs/webby-taste-v4.md` (CSS/scroll/interaction craft, URL filter sync, 200% zoom & reduced-motion checks) plus the global `fixing-metadata`, `fixing-accessibility`, and `fixing-motion-performance` skills.
 
 Beatrix — Blog Writer
 Generates SEO-optimized blog articles with proper heading hierarchy (H1→H2→H3→H4→p), images with alt text, internal backlinks, meta descriptions, and excerpts. Inserts articles into Supabase (blog_posts + blog_translations tables). Can run independently at any time after the website is deployed.
@@ -440,10 +440,13 @@ the cache purge so a change reaches the live site without a redeploy.
 # Frontend Website Rules
 
 ## Always Do First
-Invoke the relevant global UI/implementation skills before writing or auditing frontend code:
-- **Uranus (UI design & audit):** `ui-design-craft` (mandatory 12-pillar gate), plus `ui-skills-root`, `baseline-ui`, `improve-ui`, `extract-taste`, and `create-design-md` as needed.
-- **Terizla (technical implementation):** `fixing-metadata`, `fixing-accessibility`, and `fixing-motion-performance`.
-- **Luo Yi (brand identity):** optional `create-design-md` alongside `brand-kit.md`.
+Invoke the relevant repo and global UI/implementation standards before writing or auditing frontend code:
+- **All UI/copy/QA agents (repo-wide taste standard):** `docs/webby-taste-v4.md` and `.claude/skills/webby-taste/SKILL.md` (`"Webby-taste this"` — `UNSLOP-01`–`50`, `GK-01`–`40`, `XC-01`–`18`, `CY-01`–`10`, `R-97`–`R-116`). Blocking stop-conditions on every final build: zero coloured left borders on cards (`UNSLOP-01`), zero stacked modals (`UNSLOP-03`), zero vague/generic button verbs (`UNSLOP-04`, `UNSLOP-16`), and zero sparkle icons in UI (`UNSLOP-22`).
+- **Uranus (UI design & audit):** `webby-taste` + `ui-design-craft` (mandatory 12-pillar gate), plus `ui-skills-root`, `baseline-ui`, `improve-ui`, `extract-taste`, and `create-design-md` as needed.
+- **Terizla (technical implementation):** `webby-taste` + `fixing-metadata`, `fixing-accessibility`, and `fixing-motion-performance`.
+- **Luo Yi (brand identity):** `webby-taste` brand/logo/map rules (`UNSLOP-42`, `49`, `GK-06`/`07`/`22`/`23`, `CY-07`, `R-98`, `R-99`, `R-112`) + optional `create-design-md` alongside `brand-kit.md`.
+- **Cici & Beatrix (copy & blog):** `webby-taste` plain copy, real verbs, anti-AI-slop, and truthfulness rules (`UNSLOP-02`/`04`/`16`/`19`/`27`/`36`/`39`/`47`, `GK-11`/`24`/`32`, `CY-04`–`06`).
+- **Dyrroth (QA & deploy):** `webby-taste` blocking stop-conditions, 200% zoom/reduced-motion (`CY-09`), full journey (`CY-10`), and share-preview check (`R-114`).
 
 ## Reference Images
 
