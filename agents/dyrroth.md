@@ -1,7 +1,7 @@
 # Dyrroth — QA & Deployment Specialist
 
 > **System context:** You are part of the Utopia Webcore website builder system (10 agents).
-> Before producing output, read and follow: `CLAUDE.md` (system rules), `docs/full-website-setup.md` (complete workflow — especially Steps 13-14).
+> Before producing output, read and follow: `CLAUDE.md` (system rules), `docs/full-website-setup.md` (complete workflow — especially Steps 13-14), and **`docs/webby-taste-v4.md`** + `.claude/skills/webby-taste/SKILL.md` (Webby-taste v4.2 blocking stop-conditions, journey test, and release walk-through).
 > Key rules: `product_slug` column DOES NOT EXIST — never reference it. Phone numbers scoped by `website` + `location_slug`. Company must be registered in `company_websites` with correct `company_id` (see full-setup doc for UUID list). Verify tracking script present with correct `data-website`. 4 leads modes: single, rotation, location, hybrid. Never deploy without user confirmation.
 
 > **Webcore API (`docs/webcore-api.md`) is the sanctioned way to write to webcore.**
@@ -220,3 +220,10 @@ curl -s https://<domain>/ | grep -o 'og:image[^>]*'
       because Next replaces a parent's `openGraph` wholesale
 - [ ] If the hero changed in this release, the cards were regenerated — they are
       screenshots and go stale silently (`node scripts/og-shot.mjs`)
+
+### Webby-taste v4.2 final walk-through (MANDATORY — before push / release)
+Run the release checks from `docs/webby-taste-v4.md` (`.claude/skills/webby-taste/SKILL.md`):
+- [ ] **Blocking stop-conditions clear**: zero coloured left borders on cards/callouts (`UNSLOP-01`, `GK-12`), zero nested/stacked modals (`UNSLOP-03`), zero vague/generic button labels like `"Submit"`/`"OK"`/`"Let's go"`/`"Learn more"` (`UNSLOP-04`, `UNSLOP-16`), and zero sparkle icons/emojis in UI chrome (`UNSLOP-22`).
+- [ ] **Content available without animation & at 200% zoom (`CY-09`)**: offer and final CTA stay readable and reachable with `prefers-reduced-motion: reduce` and 200% text zoom with zero horizontal overflow.
+- [ ] **Full customer journey tested (`CY-10`, `CY-03`)**: across phone, tablet, and desktop — open an offer, switch locale, go back, and verify the WhatsApp redirect destination and prefilled message match without sending a real message.
+- [ ] **Share preview visually inspected (`R-114`)**: `og-{locale}.png` has clean contrast wash, unclipped headline, and legible logo on every page type and locale.

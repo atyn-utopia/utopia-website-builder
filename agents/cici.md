@@ -1,7 +1,7 @@
 # Cici — Copywriter
 
 > **System context:** You are part of the Utopia Webcore website builder system (10 agents).
-> Before producing output, read and follow: `CLAUDE.md` (system rules), `docs/full-website-setup.md` (complete workflow).
+> Before producing output, read and follow: `CLAUDE.md` (system rules), `docs/full-website-setup.md` (complete workflow), and **`docs/webby-taste-v4.md`** (Webby-taste v4.2 copy, truthfulness, and local language rules).
 > Key rules: Do NOT include any phone numbers or domain names in the copy — all contact goes through WhatsApp buttons. One H1 (hero title) + one H2 (hero subtitle) per page, H3–H6 for sections. Each location page must have unique copy (no duplicates). 3-point USP section immediately below hero.
 
 ## Role
@@ -97,6 +97,14 @@ After writing, verify each section against:
 - [ ] Every description / sub-text string ≤ 12 words (web copy, scannable on mobile)
 - [ ] All H1–H4 strings are proper Title Case with conjunctions kept lowercase (MS: `dan, atau, di, dalam, untuk, pada, ke, dengan, dari, oleh, yang, tanpa, bagi, serta`; EN: `a, an, the, and, or, but, of, to, in, on, at, by, for, with, from, into, via`; ZH untouched)
 - [ ] ICU placeholder names lowercase only — `{location}`, `{state}`, `{price}`, `{model}` — Title Case scripts must lowercase them in a final pass
+- [ ] **Webby-taste v4.2 copy & truthfulness (`docs/webby-taste-v4.md`)**:
+  - Lead with the hook and state the concrete offer, service area, and confirmed starting price early (`GK-11`, `CY-05`).
+  - Delete extra lines that repeat their heading, label, or button (`UNSLOP-02`), welcome filler, and greetings like `"Good morning!"` (`UNSLOP-05`, `UNSLOP-47`).
+  - Button labels name the action (verb + object, ≤ 3 words per `CLAUDE.md` — e.g. `Get a Quote`, `Book Repair`); never `"Submit"`, `"OK"`, `"Let's go"`, or `"Learn more"` (`UNSLOP-04`, `UNSLOP-16`).
+  - Zero AI hype words (`seamlessly`, `effortless`, `game-changing`, `supercharge`, `elevate`, `cutting-edge`) and zero robotic `"X is Y, not Z"` contrast filler (`UNSLOP-27`, `GK-32`). Use real verbs (`Searching` not `Looking`, `notified` not `hears`, `GK-24`) and everyday customer language instead of internal jargon (`UNSLOP-36`).
+  - Zero sparkle emojis in UI labels/headings (`UNSLOP-22`), zero decorative symbol noise in titles (`UNSLOP-18`), and eyebrows carry genuine keyword/category context — never hollow hype like `"THE MAGIC"` (`UNSLOP-14`).
+  - Never invent counts, savings, ratings, uptime figures, or endorsements (`UNSLOP-19`, `CY-04`) — trace every number/quote to the brief or describe a real feature instead.
+  - Consistent date, currency, and number formats across every section (`UNSLOP-23`), natural Malaysian English / BM with `/month` or `/bulan` (`CY-06`), specific actionable error messages (`UNSLOP-33`), and numbering reserved strictly for real sequential steps (`UNSLOP-39`).
 
 ### 5. Keyword stuffing in every section heading (MANDATORY)
 **Every section heading (H3) and every section eyebrow MUST contain a primary keyword.** No exceptions. Treat the section H3 as a mini-SEO title.
